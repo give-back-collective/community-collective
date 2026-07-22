@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applied AI Community Platform — Wireframes v1.1</title>
+<style>
+  :root{
+    --ink:#2b2f36;
+    --line:#9aa3ad;
+    --line-soft:#c6ccd3;
+    --fill:#eef0f3;
+    --fill-dark:#dde1e6;
+    --accent:#4a5568;
+    --bg:#f7f8fa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);}
+
+  /* ============ chrome around the wireframes ============ */
+  .toolbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid var(--ink);
+    padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .toolbar h1{font-size:15px;font-weight:700;letter-spacing:.02em;margin-right:8px;}
+  .toolbar .vtag{font-size:11px;background:var(--ink);color:#fff;padding:2px 8px;border-radius:10px;}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;}
+  .tab{border:1.5px solid var(--ink);background:#fff;color:var(--ink);padding:6px 14px;font-size:13px;
+    cursor:pointer;border-radius:6px;font-family:inherit;}
+  .tab:hover{background:var(--fill);}
+  .tab.active{background:var(--ink);color:#fff;}
+  .hint{font-size:11px;color:#6b7280;margin-left:auto;}
+
+  .screen{display:none;max-width:1060px;margin:28px auto 60px;padding:0 20px;}
+  .screen.active{display:block;}
+  .screen-note{font-size:12px;color:#6b7280;margin:0 0 10px 2px;}
+  .frame{background:#fff;border:2px solid var(--ink);border-radius:8px;overflow:hidden;
+    box-shadow:0 4px 14px rgba(0,0,0,.07);}
+
+  /* ============ shared wireframe primitives ============ */
+  .wf-header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:2px solid var(--ink);}
+  .logo{width:34px;height:34px;border:2px solid var(--ink);border-radius:6px;display:flex;
+    align-items:center;justify-content:center;font-weight:700;font-size:12px;}
+  .wf-nav{display:flex;gap:14px;font-size:13px;color:var(--accent);}
+  .wf-nav span{cursor:pointer;border-bottom:2px solid transparent;padding-bottom:2px;}
+  .wf-nav span:hover{border-color:var(--ink);color:var(--ink);}
+  .spacer{flex:1;}
+  .btn{display:inline-block;border:1.5px solid var(--ink);padding:8px 16px;font-size:13px;border-radius:6px;
+    cursor:pointer;background:#fff;font-family:inherit;color:var(--ink);}
+  .btn.primary{background:var(--ink);color:#fff;}
+  .btn.small{padding:5px 10px;font-size:12px;}
+  .btn:hover{opacity:.85;}
+
+  .ph-text{background:var(--fill);border-radius:3px;height:10px;margin:6px 0;}
+  .ph-text.w40{width:40%;} .ph-text.w60{width:60%;} .ph-text.w80{width:80%;} .ph-text.w100{width:100%;}
+  .ph-img{background:repeating-linear-gradient(45deg,var(--fill),var(--fill) 10px,var(--fill-dark) 10px,var(--fill-dark) 20px);
+    border:1.5px solid var(--line);border-radius:6px;position:relative;display:flex;align-items:center;justify-content:center;}
+  .ph-img::after{content:attr(data-label);font-size:11px;color:#6b7280;background:#fff;
+    padding:2px 8px;border:1px solid var(--line-soft);border-radius:4px;}
+  .avatar{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--fill-dark);flex-shrink:0;}
+  .avatar.lg{width:72px;height:72px;}
+  .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:10px;
+    padding:2px 9px;margin:2px 3px 2px 0;color:var(--accent);background:var(--fill);}
+  .pill-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:6px;}
+
+  .sec{padding:20px 22px;border-bottom:1.5px solid var(--line-soft);}
+  .sec:last-child{border-bottom:none;}
+  .sec h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:12px;}
+  .cols{display:grid;gap:14px;}
+  .cols.c2{grid-template-columns:1fr 1fr;}
+  .cols.c3{grid-template-columns:1fr 1fr 1fr;}
+  .cols.c4{grid-template-columns:repeat(4,1fr);}
+  .card{border:1.5px solid var(--line);border-radius:6px;padding:12px;background:#fff;cursor:pointer;}
+  .card:hover{border-color:var(--ink);}
+  .row{display:flex;align-items:center;gap:12px;}
+  .list-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line-soft);}
+  .list-item:last-child{border-bottom:none;}
+  .meta{font-size:11px;color:#6b7280;}
+  .layout{display:grid;grid-template-columns:240px 1fr;min-height:420px;}
+  .sidebar{border-right:1.5px solid var(--line-soft);padding:18px;background:#fbfcfd;}
+  .sidebar h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-bottom:10px;}
+  .side-item{padding:8px 10px;border-radius:5px;font-size:13px;margin-bottom:4px;cursor:pointer;color:var(--accent);}
+  .side-item:hover{background:var(--fill);}
+  .side-item.active{background:var(--ink);color:#fff;}
+  .progress{height:8px;background:var(--fill);border-radius:4px;overflow:hidden;border:1px solid var(--line-soft);}
+  .progress > div{height:100%;background:var(--accent);}
+  .footer{padding:14px 22px;background:var(--fill);font-size:11px;color:#6b7280;display:flex;gap:18px;}
+  .checkbox{width:14px;height:14px;border:1.5px solid var(--line);border-radius:3px;display:inline-block;flex-shrink:0;}
+  .checkbox.done{background:var(--accent);border-color:var(--accent);}
+  .stat{text-align:center;padding:8px 0;}
+  .stat b{font-size:22px;display:block;}
+  .stat span{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;}
+  .annot{font-size:10.5px;color:#8a4b08;background:#fdf3e3;border:1px dashed #d9a45b;border-radius:4px;
+    padding:3px 8px;display:inline-block;margin-top:8px;}
+  @media (max-width:760px){
+    .cols.c2,.cols.c3,.cols.c4{grid-template-columns:1fr;}
+    .layout{grid-template-columns:1fr;}
+    .sidebar{border-right:none;border-bottom:1.5px solid var(--line-soft);}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <h1>Applied AI Community Platform</h1><span class="vtag">Wireframes v1.1</span>
+  <div class="tabs">
+    <button class="tab active" data-screen="landing">1 · Landing</button>
+    <button class="tab" data-screen="path">2 · Learning Path</button>
+    <button class="tab" data-screen="workshop">3 · Workshop</button>
+    <button class="tab" data-screen="project">4 · Project</button>
+    <button class="tab" data-screen="mentor">5 · Mentor Profile</button>
+    <button class="tab" data-screen="community">6 · Community</button>
+  </div>
+  <span class="hint">Low-fidelity — click tabs or elements to navigate</span>
+</div>
+
+<!-- ================= 1. LANDING ================= -->
+<section class="screen active" id="landing">
+  <p class="screen-note">Primary goals: explain the mission in 5 seconds; route visitors into the Student or Mentor intake form.</p>
+  <div class="frame">
+    <div class="wf-header">
+      <div class="logo">AI</div>
+      <div class="wf-nav">
+        <span onclick="go('workshop')">Workshops</span><span onclick="go('path')">Learning Paths</span>
+        <span onclick="go('mentor')">Mentors</span><span onclick="go('project')">Projects</span>
+        <span onclick="go('community')">Community</span>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn small">GitHub ↗</button>
+      <button class="btn small primary">Join</button>
+    </div>
+
+    <div class="sec" style="display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;">
+      <div>
+        <div class="ph-text w80" style="height:26px;"></div>
+        <div class="ph-text w60" style="height:26px;margin-bottom:14px;"></div>
+        <div class="ph-text w100"></div><div class="ph-text w80"></div>
+        <div style="margin-top:18px;display:flex;gap:10px;">
+          <button class="btn primary">Join as Student</button>
+          <button class="btn">Join as Mentor</button>
+        </div>
+        <div class="annot">Both CTAs → intake forms (Section 12 of spec)</div>
+      </div>
+      <div class="ph-img" style="height:190px;" data-label="Hero illustration"></div>
+    </div>
+
+    <div class="sec cols c4">
+      <div class="stat"><b>—</b><span>Students</span></div>
+      <div class="stat"><b>—</b><span>Mentors</span></div>
+      <div class="stat"><b>—</b><span>Workshops</span></div>
+      <div class="stat"><b>—</b><span>Countries</span></div>
+    </div>
+
+    <div class="sec">
+      <h3>Upcoming Workshops</h3>
+      <div class="cols c3">
+        <div class="card" onclick="go('workshop')">
+          <div class="ph-img" style="height:80px;" data-label="Cover"></div>
+          <div class="ph-text w80" style="margin-top:10px;"></div>
+          <div class="meta"><span class="pill-dot"></span>Live · Date · Mentor name</div>
+        </div>
+        <div class="card" onclick="go('workshop')">
+          <div class="ph-img" style="height:80px;" data-label="Cover"></div>
+          <div class="ph-text w80" style="margin-top:10px;"></div>
+          <div class="meta"><span class="pill-dot"></span>Live · Date · Mentor name</div>
+        </div>
+        <div class="card" onclick="go('workshop')">
+          <div class="ph-img" style="height:80px;" data-label="Cover"></div>
+          <div class="ph-text w80" style="margin-top:10px;"></div>
+          <div class="meta"><span class="pill-dot"></span>Live · Date · Mentor name</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>How It Works</h3>
+      <div class="cols c3">
+        <div><div class="ph-img" style="height:54px;" data-label="1 · Apply"></div><div class="ph-text w80" style="margin-top:8px;"></div><div class="ph-text w60"></div></div>
+        <div><div class="ph-img" style="height:54px;" data-label="2 · Learn & build"></div><div class="ph-text w80" style="margin-top:8px;"></div><div class="ph-text w60"></div></div>
+        <div><div class="ph-img" style="height:54px;" data-label="3 · Mentor others"></div><div class="ph-text w80" style="margin-top:8px;"></div><div class="ph-text w60"></div></div>
+      </div>
+    </div>
+
+    <div class="footer"><span>Code of Conduct</span><span>GitHub Org</span><span>YouTube</span><span>Discord</span><span>Privacy</span></div>
+  </div>
+</section>
+
+<!-- ================= 2. LEARNING PATH ================= -->
+<section class="screen" id="path">
+  <p class="screen-note">Primary goals: show the curriculum as ordered tracks; make "what do I do next" obvious; every module links to its GitHub folder.</p>
+  <div class="frame">
+    <div class="wf-header">
+      <div class="logo">AI</div>
+      <div class="wf-nav"><span onclick="go('landing')">← Home</span></div>
+      <div class="spacer"></div><span class="meta">Learning Path: <b>LLM Engineering</b></span>
+    </div>
+    <div class="layout">
+      <div class="sidebar">
+        <h4>Tracks</h4>
+        <div class="side-item">Foundations</div>
+        <div class="side-item active">LLMs</div>
+        <div class="side-item">Agents</div>
+        <div class="side-item">Cloud &amp; MLOps</div>
+        <div class="side-item">System Design</div>
+        <div class="side-item">Career Guides</div>
+        <div style="margin-top:18px;">
+          <h4>Your Progress</h4>
+          <div class="progress"><div style="width:45%;"></div></div>
+          <div class="meta" style="margin-top:6px;">5 of 11 modules</div>
+        </div>
+      </div>
+      <div>
+        <div class="sec">
+          <h3>Modules — LLM Track</h3>
+          <div class="list-item"><span class="checkbox done"></span><div style="flex:1;"><div class="ph-text w60" style="margin:0 0 4px;"></div><span class="meta">Workshop recording · notes · exercises</span></div><button class="btn small" onclick="go('workshop')">Open</button></div>
+          <div class="list-item"><span class="checkbox done"></span><div style="flex:1;"><div class="ph-text w60" style="margin:0 0 4px;"></div><span class="meta">Workshop recording · notes · exercises</span></div><button class="btn small" onclick="go('workshop')">Open</button></div>
+          <div class="list-item"><span class="checkbox"></span><div style="flex:1;"><div class="ph-text w60" style="margin:0 0 4px;"></div><span class="meta">Next up · live session on [date]</span></div><button class="btn small primary" onclick="go('workshop')">Continue</button></div>
+          <div class="list-item"><span class="checkbox"></span><div style="flex:1;"><div class="ph-text w60" style="margin:0 0 4px;"></div><span class="meta">Locked until previous module complete</span></div><button class="btn small">·</button></div>
+        </div>
+        <div class="sec cols c2">
+          <div class="card" onclick="go('project')">
+            <h3 style="margin-bottom:8px;">Capstone Project</h3>
+            <div class="ph-text w80"></div><div class="ph-text w60"></div>
+            <div class="annot">Unlocks after 70% of modules</div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:8px;">Resources</h3>
+            <div class="meta">↗ GitHub: curriculum/llms/</div>
+            <div class="meta">↗ Reading list</div>
+            <div class="meta">↗ Discussion thread</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. WORKSHOP ================= -->
+<section class="screen" id="workshop">
+  <p class="screen-note">Primary goals: one page per workshop = recording + notes + exercises + repo. This is the persistent artifact each live session leaves behind.</p>
+  <div class="frame">
+    <div class="wf-header">
+      <div class="logo">AI</div>
+      <div class="wf-nav"><span onclick="go('path')">← LLM Track</span></div>
+      <div class="spacer"></div>
+      <button class="btn small">Repo ↗</button>
+      <button class="btn small primary">Add to my path</button>
+    </div>
+    <div class="sec" style="display:grid;grid-template-columns:1.6fr 1fr;gap:20px;">
+      <div>
+        <div class="ph-img" style="height:230px;" data-label="▶ YouTube recording embed"></div>
+        <div style="margin-top:12px;">
+          <div class="ph-text w80" style="height:16px;"></div>
+          <div class="row" style="margin-top:8px;">
+            <div class="avatar" style="width:26px;height:26px;"></div>
+            <span class="meta">Mentor name · role · <span onclick="go('mentor')" style="text-decoration:underline;cursor:pointer;">profile</span></span>
+            <span class="tag">LLMs</span><span class="tag">90 min</span><span class="tag">Beginner</span>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="cursor:default;">
+        <h3 style="margin-bottom:10px;">This Workshop</h3>
+        <div class="list-item"><span class="meta">📄 Notes (markdown)</span></div>
+        <div class="list-item"><span class="meta">🧪 Exercises / starter code</span></div>
+        <div class="list-item"><span class="meta">💬 Q&amp;A discussion thread</span></div>
+        <div class="list-item"><span class="meta">📊 Slides</span></div>
+        <div class="annot">All items are files in workshops/&lt;slug&gt;/ on GitHub</div>
+      </div>
+    </div>
+    <div class="sec">
+      <h3>Exercises</h3>
+      <div class="list-item"><span class="checkbox"></span><div class="ph-text w60" style="margin:0;"></div><span class="spacer"></span><button class="btn small">Open in repo ↗</button></div>
+      <div class="list-item"><span class="checkbox"></span><div class="ph-text w40" style="margin:0;"></div><span class="spacer"></span><button class="btn small">Open in repo ↗</button></div>
+      <div class="list-item"><span class="checkbox"></span><div class="ph-text w60" style="margin:0;"></div><span class="spacer"></span><button class="btn small">Open in repo ↗</button></div>
+    </div>
+    <div class="sec">
+      <h3>Related Workshops</h3>
+      <div class="cols c3">
+        <div class="card"><div class="ph-text w80"></div><div class="meta">Recorded · 60 min</div></div>
+        <div class="card"><div class="ph-text w80"></div><div class="meta">Recorded · 75 min</div></div>
+        <div class="card"><div class="ph-text w60"></div><div class="meta">Upcoming · [date]</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. PROJECT ================= -->
+<section class="screen" id="project">
+  <p class="screen-note">Primary goals: make project work legible — tasks, mentors, and live PR activity from GitHub; a student can find where to contribute in one glance.</p>
+  <div class="frame">
+    <div class="wf-header">
+      <div class="logo">AI</div>
+      <div class="wf-nav"><span onclick="go('landing')">← Projects</span></div>
+      <div class="spacer"></div>
+      <button class="btn small">Repo ↗</button>
+      <button class="btn small primary">Request to join</button>
+    </div>
+    <div class="sec">
+      <div class="ph-text w60" style="height:18px;"></div>
+      <div class="row" style="margin:8px 0;">
+        <span class="tag">Agents</span><span class="tag">Python</span><span class="tag">Intermediate</span>
+        <span class="meta">· 6 contributors · cohort 2026-A</span>
+      </div>
+      <div class="ph-text w100"></div><div class="ph-text w80"></div>
+    </div>
+    <div class="sec" style="display:grid;grid-template-columns:1.4fr 1fr;gap:20px;">
+      <div>
+        <h3>Open Tasks (good first issues)</h3>
+        <div class="list-item"><span class="checkbox"></span><div class="ph-text w60" style="margin:0;"></div><span class="tag">good first issue</span></div>
+        <div class="list-item"><span class="checkbox"></span><div class="ph-text w80" style="margin:0;"></div><span class="tag">help wanted</span></div>
+        <div class="list-item"><span class="checkbox done"></span><div class="ph-text w60" style="margin:0;"></div><span class="meta">claimed</span></div>
+        <div class="annot">Synced from GitHub Issues via automation repo</div>
+      </div>
+      <div>
+        <h3>Project Mentors</h3>
+        <div class="list-item"><div class="avatar"></div><div><div class="ph-text w60" style="margin:0 0 4px;width:110px;"></div><span class="meta">Office hours: Thu</span></div><span class="spacer"></span><button class="btn small" onclick="go('mentor')">View</button></div>
+        <div class="list-item"><div class="avatar"></div><div><div class="ph-text w60" style="margin:0 0 4px;width:110px;"></div><span class="meta">Office hours: Sat</span></div><span class="spacer"></span><button class="btn small" onclick="go('mentor')">View</button></div>
+      </div>
+    </div>
+    <div class="sec">
+      <h3>Recent PR Activity</h3>
+      <div class="list-item"><div class="avatar" style="width:26px;height:26px;"></div><div class="ph-text w60" style="margin:0;"></div><span class="tag">merged</span><span class="meta">2d ago</span></div>
+      <div class="list-item"><div class="avatar" style="width:26px;height:26px;"></div><div class="ph-text w80" style="margin:0;"></div><span class="tag">in review</span><span class="meta">3d ago</span></div>
+      <div class="list-item"><div class="avatar" style="width:26px;height:26px;"></div><div class="ph-text w40" style="margin:0;"></div><span class="tag">open</span><span class="meta">5d ago</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. MENTOR PROFILE ================= -->
+<section class="screen" id="mentor">
+  <p class="screen-note">Primary goals: credibility (role, expertise, verified badge) + a single clear action: book office hours.</p>
+  <div class="frame">
+    <div class="wf-header">
+      <div class="logo">AI</div>
+      <div class="wf-nav"><span onclick="go('landing')">← Mentor Directory</span></div>
+      <div class="spacer"></div>
+      <button class="btn small primary">Book office hours</button>
+    </div>
+    <div class="sec row" style="gap:18px;">
+      <div class="avatar lg"></div>
+      <div style="flex:1;">
+        <div class="ph-text w40" style="height:16px;"></div>
+        <div class="meta" style="margin:4px 0;">Role · Company · <span class="tag" style="background:#e8f0e8;border-color:#7a9a7a;">✓ verified mentor</span></div>
+        <div><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">MLOps</span><span class="tag">Career prep</span></div>
+      </div>
+      <div class="meta" style="text-align:right;">↗ LinkedIn<br>↗ GitHub</div>
+    </div>
+    <div class="sec" style="display:grid;grid-template-columns:1.4fr 1fr;gap:20px;">
+      <div>
+        <h3>Workshops Taught</h3>
+        <div class="list-item"><div class="ph-text w60" style="margin:0;"></div><span class="spacer"></span><button class="btn small" onclick="go('workshop')">Watch</button></div>
+        <div class="list-item"><div class="ph-text w80" style="margin:0;"></div><span class="spacer"></span><button class="btn small" onclick="go('workshop')">Watch</button></div>
+        <h3 style="margin-top:18px;">Projects Mentored</h3>
+        <div class="list-item"><div class="ph-text w60" style="margin:0;"></div><span class="spacer"></span><button class="btn small" onclick="go('project')">View</button></div>
+      </div>
+      <div class="card" style="cursor:default;">
+        <h3 style="margin-bottom:10px;">Office Hours</h3>
+        <div class="list-item"><span class="pill-dot"></span><span class="meta">Thu 18:00 UTC · 4 slots</span><span class="spacer"></span><button class="btn small primary">Book</button></div>
+        <div class="list-item"><span class="pill-dot"></span><span class="meta">Sat 15:00 UTC · full</span><span class="spacer"></span><button class="btn small">·</button></div>
+        <div class="annot">Capped at 2 h/week per mentor (workload cap, spec §8)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. COMMUNITY ================= -->
+<section class="screen" id="community">
+  <p class="screen-note">Primary goals: one dashboard for events, discussions, and recognition — the "what's happening this week" page.</p>
+  <div class="frame">
+    <div class="wf-header">
+      <div class="logo">AI</div>
+      <div class="wf-nav"><span onclick="go('landing')">← Home</span></div>
+      <div class="spacer"></div>
+      <button class="btn small">Discord ↗</button>
+      <button class="btn small">Discussions ↗</button>
+    </div>
+    <div class="sec" style="display:grid;grid-template-columns:1.4fr 1fr;gap:20px;">
+      <div>
+        <h3>Upcoming Events</h3>
+        <div class="list-item"><div class="card" style="width:52px;text-align:center;cursor:default;"><b>—</b><div class="meta">date</div></div><div style="flex:1;"><div class="ph-text w60" style="margin:0 0 4px;"></div><span class="meta">Workshop · live on Zoom/Meet</span></div><button class="btn small primary">RSVP</button></div>
+        <div class="list-item"><div class="card" style="width:52px;text-align:center;cursor:default;"><b>—</b><div class="meta">date</div></div><div style="flex:1;"><div class="ph-text w80" style="margin:0 0 4px;"></div><span class="meta">Office hours · mentor name</span></div><button class="btn small">RSVP</button></div>
+        <div class="list-item"><div class="card" style="width:52px;text-align:center;cursor:default;"><b>—</b><div class="meta">date</div></div><div style="flex:1;"><div class="ph-text w60" style="margin:0 0 4px;"></div><span class="meta">Demo day · cohort 2026-A</span></div><button class="btn small">RSVP</button></div>
+        <h3 style="margin-top:18px;">Active Discussions</h3>
+        <div class="list-item"><div class="avatar" style="width:26px;height:26px;"></div><div class="ph-text w80" style="margin:0;"></div><span class="meta">12 replies</span></div>
+        <div class="list-item"><div class="avatar" style="width:26px;height:26px;"></div><div class="ph-text w60" style="margin:0;"></div><span class="meta">7 replies</span></div>
+        <div class="annot">Read-only mirror of GitHub Discussions; replies happen on GitHub</div>
+      </div>
+      <div>
+        <h3>Top Contributors</h3>
+        <div class="list-item"><b class="meta">1</b><div class="avatar" style="width:28px;height:28px;"></div><div class="ph-text w40" style="margin:0;width:90px;"></div><span class="spacer"></span><span class="tag">14 PRs</span></div>
+        <div class="list-item"><b class="meta">2</b><div class="avatar" style="width:28px;height:28px;"></div><div class="ph-text w40" style="margin:0;width:90px;"></div><span class="spacer"></span><span class="tag">11 PRs</span></div>
+        <div class="list-item"><b class="meta">3</b><div class="avatar" style="width:28px;height:28px;"></div><div class="ph-text w40" style="margin:0;width:90px;"></div><span class="spacer"></span><span class="tag">9 PRs</span></div>
+        <div class="card" style="margin-top:14px;cursor:default;">
+          <h3 style="margin-bottom:8px;">This Month</h3>
+          <div class="cols c2">
+            <div class="stat"><b>—</b><span>PRs merged</span></div>
+            <div class="stat"><b>—</b><span>New members</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function go(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelector('.tab[data-screen="'+id+'"]').classList.add('active');
+    window.scrollTo({top:0});
+  }
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>go(t.dataset.screen)));
+</script>
+</body>
+</html>

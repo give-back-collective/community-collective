@@ -1,0 +1,53 @@
+name: Deploy community-site to GitHub Pages
+
+# Spec §8/§13: site rebuilds on merge. Static Next.js export → GitHub Pages.
+on:
+  push:
+    branches: [main]
+    paths: ['community-site/**', '.github/workflows/deploy-site.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: community-site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: community-site/package-lock.json
+      - run: npm ci
+      - name: Build static export
+        env:
+          # Project site is served under /<repo>; GitHub API raises rate limits with a token.
+          NEXT_PUBLIC_BASE_PATH: /community-collective
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run build
+      - name: Disable Jekyll
+        run: touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: community-site/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
